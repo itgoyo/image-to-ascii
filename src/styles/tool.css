@@ -1,0 +1,60 @@
+/* ============================================================
+     Image → ASCII homepage tool  (component keeps its own class
+     namespace + element ids because assets/tool.js drives it).
+     ============================================================ */
+  .tool { padding: 64px 0 40px; border-top: 1px solid rgba(255,255,255,.07); }
+  .tool__wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .tool__head { text-align: center; margin-bottom: 28px; }
+  .tool__eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+  .tool__title { font-size: clamp(1.7rem, 3.5vw, 2.6rem); margin: 8px 0 6px; line-height: 1.1; }
+  .tool__sub { color: rgba(255,255,255,.55); max-width: 560px; margin: 0 auto; font-size: .95rem; }
+
+  .tool__modes { display: flex; width: max-content; gap: 6px; padding: 4px; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: #0a0a0e; margin: 22px auto 16px; }
+  .tool__mode { appearance: none; border: 0; background: transparent; color: rgba(255,255,255,.6); font-size: .9rem; font-weight: 500; padding: 8px 18px; border-radius: 7px; cursor: pointer; transition: .15s; }
+  .tool__mode--active { background: #fff; color: #000; }
+
+  .tool__panel { max-width: 640px; margin: 0 auto; }
+  .tool__drop { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1.5px dashed rgba(255,255,255,.2); border-radius: 14px; padding: 40px 20px; text-align: center; color: rgba(255,255,255,.55); cursor: pointer; transition: .15s; background: #08080c; }
+  .tool__drop:hover, .tool__drop--over, .tool__drop:focus-visible { border-color: #FF8A3C; color: #fff; background: #0c0c12; outline: none; }
+  .tool__drop-icon { width: 34px; height: 34px; margin-bottom: 12px; opacity: .85; }
+  .tool__drop-title { display: block; font-size: 1.02rem; font-weight: 600; color: #fff; }
+  .tool__drop-sub { display: block; font-size: .82rem; color: rgba(255,255,255,.45); margin-top: 3px; }
+  .tool__drop--over .tool__drop-icon { transform: translateY(-2px); }
+
+  .tool__ai { display: flex; flex-direction: column; gap: 12px; }
+  .tool__prompt { width: 100%; min-height: 84px; resize: vertical; background: #08080c; color: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: .95rem; outline: none; }
+  .tool__prompt:focus { border-color: #FF8A3C; }
+  .tool__ai-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .tool__select { background: #08080c; color: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 9px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+  .tool__btn { appearance: none; border: 1px solid #fff; background: #fff; color: #000; font-weight: 600; font-size: .92rem; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: .15s; }
+  .tool__btn:hover { background: #e9e9e9; }
+  .tool__btn:disabled { opacity: .5; cursor: not-allowed; }
+  .tool__btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.2); }
+  .tool__btn--ghost:hover { background: rgba(255,255,255,.06); }
+  .tool__status { font-size: .85rem; color: rgba(255,255,255,.6); min-height: 1.2em; margin-top: 2px; }
+  .tool__status--err { color: #ff8a8a; }
+  .tool__loading[hidden] { display: none; }
+  .tool__loading { display: flex; align-items: center; gap: 18px; margin-top: 16px; padding: 20px 22px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: linear-gradient(180deg,#0b0b12,#08080c); }
+  .tool__loading-spin { font-family: ui-monospace, Menlo, monospace; font-size: 2.1rem; line-height: 1; color: #FF8A3C; width: 2rem; text-align: center; text-shadow: 0 0 16px rgba(255,138,60,.6); }
+  .tool__loading-info { flex: 1 1 auto; min-width: 0; }
+  .tool__loading-title { font-weight: 600; color: #fff; font-size: 1rem; }
+  .tool__loading-sub { font-size: .8rem; color: rgba(255,255,255,.5); font-family: ui-monospace, Menlo, monospace; margin-top: 3px; }
+  .tool__loading-bar { margin-top: 11px; height: 3px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+  .tool__loading-bar span { display: block; height: 100%; width: 42%; background: linear-gradient(90deg, transparent, #FF8A3C, transparent); border-radius: 2px; animation: tool-bar 1.25s ease-in-out infinite; }
+  @keyframes tool-bar { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+  .tool__loading-dots::after { content: ''; animation: tool-dots 1.4s steps(1,end) infinite; }
+  @keyframes tool-dots { 0%{content:''} 25%{content:'.'} 50%{content:'..'} 75%{content:'...'} }
+
+  .tool__result { margin-top: 30px; }
+  .tool__controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: center; margin-bottom: 18px; font-size: .85rem; color: rgba(255,255,255,.7); }
+  .tool__ctl { display: inline-flex; align-items: center; gap: 8px; }
+  .tool__ctl input[type=range] { accent-color: #FF8A3C; }
+  .tool__ctl input[type=checkbox] { accent-color: #FF8A3C; width: 15px; height: 15px; }
+  .tool__canvas-wrap { max-width: 100%; overflow: auto; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: #040406; padding: 10px; }
+  #tool-canvas { display: block; max-width: 100%; height: auto; image-rendering: pixelated; margin: 0 auto; }
+  .tool__actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+
+  @media (max-width: 560px) {
+    .tool__ai-row { flex-direction: column; align-items: stretch; }
+    .tool__select, .tool__btn { width: 100%; }
+  }
